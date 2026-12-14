@@ -1,0 +1,6 @@
+> cat("Cars plotted:", nrow(cars), "\n")
+Cars plotted: 32 
+> cat("PNG saved:", file.exists(image_file), "\n")
+PNG saved: TRUE 
+> cat("File:", image_file, "\n")
+File: exp17_weight_mileage.png 

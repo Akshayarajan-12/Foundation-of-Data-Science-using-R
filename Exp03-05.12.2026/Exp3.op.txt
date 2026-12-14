@@ -1,0 +1,58 @@
+> emp <- data.frame(
++   Age        = c(23,25,27,28,30,32,34,35,38,40,42,45,48,50,55),
++   Experience = c(1,2,3,4,6,8,9,10,13,15,17,20,22,25,30),
++   Salary     = c(28,30,34,36,42,48,50,54,62,68,74,80,86,92,250)  # in thousands
++ )
+> str(emp)
+'data.frame':	15 obs. of  3 variables:
+ $ Age       : num  23 25 27 28 30 32 34 35 38 40 ...
+ $ Experience: num  1 2 3 4 6 8 9 10 13 15 ...
+ $ Salary    : num  28 30 34 36 42 48 50 54 62 68 ...
+> summary(emp)
+      Age         Experience        Salary      
+ Min.   :23.0   Min.   : 1.00   Min.   : 28.00  
+ 1st Qu.:29.0   1st Qu.: 5.00   1st Qu.: 39.00  
+ Median :35.0   Median :10.00   Median : 54.00  
+ Mean   :36.8   Mean   :12.33   Mean   : 68.93  
+ 3rd Qu.:43.5   3rd Qu.:18.50   3rd Qu.: 77.00  
+ Max.   :55.0   Max.   :30.00   Max.   :250.00  
+> get_mode <- function(x) as.numeric(names(which.max(table(x))))
+> cat("\nMean   :", mean(emp$Salary), "\n")
+
+Mean   : 68.93333 
+> cat("Median :", median(emp$Salary), "\n")
+Median : 54 
+> cat("Mode   :", get_mode(emp$Salary), "(all values occur once, so first value is shown)\n")
+Mode   : 28 (all values occur once, so first value is shown)
+> cat("\nRange    :", range(emp$Salary), "\n")
+
+Range    : 28 250 
+> cat("Variance :", round(var(emp$Salary), 2), "\n")
+Variance : 2931.92 
+> cat("Std. Dev :", round(sd(emp$Salary), 2), "\n")
+Std. Dev : 54.15 
+> q <- quantile(emp$Salary); print(q)
+  0%  25%  50%  75% 100% 
+  28   39   54   77  250 
+> cat("IQR      :", IQR(emp$Salary), "\n")
+IQR      : 38 
+> lower <- q[2] - 1.5 * IQR(emp$Salary)
+> upper <- q[4] + 1.5 * IQR(emp$Salary)
+> cat("\nLower fence:", lower, "| Upper fence:", upper, "\n")
+
+Lower fence: -18 | Upper fence: 134 
+> cat("Outliers   :", emp$Salary[emp$Salary < lower | emp$Salary > upper], "\n")
+Outliers   : 250 
+> cat("boxplot.stats outliers:", boxplot.stats(emp$Salary)$out, "\n")
+boxplot.stats outliers: 250 
+> cat("\nCor(Experience, Salary):", round(cor(emp$Experience, emp$Salary), 3), "\n")
+
+Cor(Experience, Salary): 0.823 
+> print(round(cor(emp), 3))
+             Age Experience Salary
+Age        1.000      0.998  0.804
+Experience 0.998      1.000  0.823
+Salary     0.804      0.823  1.000
+> cat("\nMean > Median:", mean(emp$Salary) > median(emp$Salary), "-> right (positive) skew\n")
+
+Mean > Median: TRUE -> right (positive) skew

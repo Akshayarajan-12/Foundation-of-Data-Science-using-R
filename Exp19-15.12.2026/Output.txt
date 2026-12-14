@@ -1,0 +1,15 @@
+> cat("Temperature readings:", sum(!is.na(aq$Temp)), "\n")
+Temperature readings: 153 
+> cat("Complete ozone-temperature pairs:", sum(has_pair), "\n")
+Complete ozone-temperature pairs: 116 
+> 
+> cat("Median temperature by month (F)\n")
+Median temperature by month (F)
+> print(tapply(aq$Temp, months, median))
+May Jun Jul Aug Sep 
+ 66  78  84  82  76 
+> 
+> cat("PNG saved:", file.exists(image_file), "\n")
+PNG saved: TRUE 
+> cat("File:", image_file, "\n")
+File: exp19_airquality_panels.png 
